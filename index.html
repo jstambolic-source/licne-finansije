@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lične finansije</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="container header">
+      <div>
+        <h1>Lične finansije</h1>
+        <p class="muted">Praćenje prihoda i rashoda po danu, mesecu i godini (lokalno u browseru).</p>
+      </div>
+      <div class="header-actions">
+        <button id="btnExport" class="btn btn-secondary" type="button">Izvezi (.json)</button>
+        <label class="btn btn-secondary" for="fileImport" role="button">Uvezi</label>
+        <input id="fileImport" type="file" accept="application/json" />
+        <button id="btnReset" class="btn btn-danger" type="button" title="Briše sve podatke iz ovog browsera">Reset</button>
+      </div>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>Unos transakcije</h2>
+
+        <form id="txForm" class="form">
+          <div class="row">
+            <label>
+              <span>Datum</span>
+              <input id="txDate" type="date" required />
+            </label>
+            <label>
+              <span>Tip</span>
+              <select id="txType" required>
+                <option value="expense" selected>Rashod</option>
+                <option value="income">Prihod</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              <span>Kategorija</span>
+              <input id="txCategory" type="text" placeholder="npr. Hrana, Kirija, Plata" required maxlength="40" />
+            </label>
+            <label>
+              <span>Iznos</span>
+              <input id="txAmount" type="number" step="0.01" min="0.01" required placeholder="npr. 2500" />
+            </label>
+          </div>
+
+          <label>
+            <span>Opis (opciono)</span>
+            <input id="txNote" type="text" placeholder="npr. market" maxlength="80" />
+          </label>
+
+          <div class="row row-actions">
+            <button class="btn" type="submit">Dodaj</button>
+            <button id="btnClearForm" class="btn btn-secondary" type="button">Očisti</button>
+          </div>
+
+          <p class="muted small">
+            Napomena: Sve se čuva samo u ovom browseru (localStorage). Za backup koristi “Izvezi”.
+          </p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Pregled i izveštaji</h2>
+
+        <div class="tabs" role="tablist" aria-label="Period izveštaja">
+          <button class="tab is-active" type="button" data-tab="day" role="tab" aria-selected="true">Dnevno</button>
+          <button class="tab" type="button" data-tab="month" role="tab" aria-selected="false">Mesečno</button>
+          <button class="tab" type="button" data-tab="year" role="tab" aria-selected="false">Godišnje</button>
+        </div>
+
+        <div class="filters">
+          <div class="filter" data-filter="day">
+            <label>
+              <span>Dan</span>
+              <input id="filterDay" type="date" />
+            </label>
+          </div>
+          <div class="filter hidden" data-filter="month">
+            <label>
+              <span>Mesec</span>
+              <input id="filterMonth" type="month" />
+            </label>
+          </div>
+          <div class="filter hidden" data-filter="year">
+            <label>
+              <span>Godina</span>
+              <input id="filterYear" type="number" min="1970" max="2100" step="1" />
+            </label>
+          </div>
+          <div class="filter filter-grow">
+            <label>
+              <span>Pretraga (kategorija/opis)</span>
+              <input id="filterSearch" type="text" placeholder="npr. hrana" />
+            </label>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpi-label">Prihodi</div>
+            <div id="kpiIncome" class="kpi-value">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Rashodi</div>
+            <div id="kpiExpense" class="kpi-value">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Saldo</div>
+            <div id="kpiNet" class="kpi-value">0</div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card inner">
+            <h3>Po kategorijama</h3>
+            <div id="byCategory"></div>
+          </div>
+          <div class="card inner">
+            <h3>Lista transakcija</h3>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Datum</th>
+                    <th>Tip</th>
+                    <th>Kategorija</th>
+                    <th class="right">Iznos</th>
+                    <th>Opis</th>
+                    <th class="right">Akcije</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <span class="muted small">Tip: Dodaj “Izvezi” jednom nedeljno kao backup.</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
